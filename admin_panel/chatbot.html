@@ -107,11 +107,19 @@
         .widget-close-btn { display: none; } /* Deprecated, using header close btn */
 
         /* ── Chat Widget ── */
-        /* ── Chat Widget ── */
+        .chat-widget-shell {
+            position: relative;
+            width: 300px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            pointer-events: auto;
+            overflow: visible;
+        }
+
         .chat-widget { 
-            width: 300px; 
+            width: 100%; 
             height: 550px; 
-            margin-top: 55px;
             background: white; 
             border-radius: 22px; 
             box-shadow: 0 15px 50px rgba(0,0,0,0.2); 
@@ -137,9 +145,9 @@
         .menu-btn { width: 28px; height: 28px; border-radius: 7px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--svsu-dark); border: none; font-size: 0.74rem; }
         
         #widgetCloseBtn { 
-            position: fixed; 
-            top: 18px; 
-            right: 15px; 
+            position: absolute;
+            top: 0;
+            right: 10px;
             width: 36px; 
             height: 36px; 
             border-radius: 50%; 
@@ -152,10 +160,12 @@
             border: 2px solid white; 
             font-size: 1rem; 
             z-index: 2147483647; 
-            transition: 0.2s;
+            transition: transform 0.2s ease, background 0.2s ease;
+            transform: translateY(-50%);
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            pointer-events: auto;
         }
-        #widgetCloseBtn:hover { transform: scale(1.1); background: #c0392b; }
+        #widgetCloseBtn:hover { transform: translateY(-50%) scale(1.1); background: #c0392b; }
         
         /* Dropdown */
         .dropdown-menu { position: absolute; top: 46px; right: 8px; background: white; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); width: 168px; display: none; flex-direction: column; z-index: 300; border: 1px solid #eee; }
@@ -521,21 +531,18 @@
             .chat-header { padding: 10px 12px; }
             .header-left span { font-size: 0.8rem; max-width: none; flex: 1; }
             .talk-toggle { font-size: 0.6rem; padding: 3px 6px; }
+            .chat-widget-shell { width: 300px !important; }
             
             .chat-widget { 
                 width: 300px !important; 
                 height: 500px !important; 
                 margin: 0 auto !important;
-                margin-top: 40px !important;
                 border-radius: 20px !important; 
-                position: fixed !important;
-                bottom: 10px !important;
-                right: 10px !important;
                 box-shadow: 0 10px 40px rgba(0,0,0,0.3) !important;
             }
             #widgetCloseBtn { 
-                top: 8px !important; 
-                right: 12px !important; 
+                top: 0 !important;
+                right: 8px !important;
                 width: 32px !important;
                 height: 32px !important;
             }
@@ -557,9 +564,10 @@
         </div>
     </div>
 
-    <button id="widgetCloseBtn" aria-label="Close chat"><i class="fas fa-times"></i></button>
+    <div class="chat-widget-shell" id="chatWidgetShell">
+        <button id="widgetCloseBtn" aria-label="Close chat"><i class="fas fa-times"></i></button>
 
-    <div class="chat-widget" id="chatWidget">
+        <div class="chat-widget" id="chatWidget">
         <header class="chat-header">
             <div class="header-left">
                 <img src="../assets/logo-svsu.png?v=3" alt="SVSU">
@@ -675,6 +683,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
     <script>
@@ -840,7 +849,7 @@
         setTimeout(positionSpeechTailToMouth, 900);
 
         function positionCloseButton() {
-            // Disabled: Close button is now statically placed inside the header.
+            // Close button is anchored by CSS to the widget shell.
         }
 
         function positionSpeechTailToMouth() {
